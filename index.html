@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bàn Xoay Đông Y — Bản Mẫu Dễ Nhìn</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Noto+Serif:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <div class="brand">
+          <svg
+            class="brand-mark"
+            width="30"
+            height="30"
+            viewBox="0 0 36 36"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle cx="18" cy="18" r="16" stroke="currentColor" stroke-width="2" />
+            <circle cx="18" cy="18" r="9" stroke="currentColor" stroke-width="1.5" opacity="0.65" />
+            <circle cx="18" cy="18" r="3" fill="currentColor" />
+            <path d="M18 2v6M18 28v6M2 18h6M28 18h6" stroke="currentColor" stroke-width="1.5" />
+          </svg>
+          <div>
+            <span class="brand-title">Bàn Xoay Đông Y</span>
+            <span class="brand-sub">Bản mẫu dữ liệu chuẩn hoá · Dễ nhìn &amp; dễ mở rộng</span>
+          </div>
+        </div>
+        <span class="badge-public">Bản xem mẫu · Không in liều</span>
+      </div>
+    </header>
+
+    <main class="container main-content">
+      <section class="intro">
+        <h1>Tra cứu biện chứng bằng đĩa xoay &amp; thanh chọn</h1>
+        <p>
+          Chọn một bàn xoay bên dưới, rồi chuyển linh hoạt giữa <strong>Đĩa xoay</strong> (kéo hoặc bấm trực tiếp để xoay),
+          <strong>Thanh chọn</strong> (đọc nhanh theo danh sách) và <strong>Tra ngược</strong> (ma trận tạng phủ / lục kinh).
+        </p>
+      </section>
+
+      <!-- Thanh chọn Bàn & Chế độ xem -->
+      <section class="toolbar" aria-label="Điều khiển bàn xoay và chế độ hiển thị">
+        <div class="toolbar-group">
+          <label class="toolbar-label" for="wheel-select">Chọn bàn (18):</label>
+          <select id="wheel-select" class="wheel-select" aria-label="Chọn trong 18 bàn xoay Đông y"></select>
+          <button
+            type="button"
+            class="wheel-pill wheel-pill--time"
+            id="btn-quick-tyngo"
+            aria-pressed="false"
+          >
+            Tý Ngọ, Linh Quy
+          </button>
+        </div>
+
+        <div class="toolbar-group toolbar-group--end">
+          <div class="view-tabs" role="tablist" aria-label="Chế độ xem" id="view-tabs">
+            <button
+              type="button"
+              role="tab"
+              id="tab-wheel"
+              class="view-tab"
+              aria-selected="true"
+              tabindex="0"
+              data-view="wheel"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <circle cx="12" cy="12" r="3" />
+                <path d="M12 3v6M12 15v6M3 12h6M15 12h6" />
+              </svg>
+              Đĩa xoay
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-list"
+              class="view-tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-view="list"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" />
+              </svg>
+              Thanh chọn
+            </button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-reverse"
+              class="view-tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-view="reverse"
+            >
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="2" />
+                <path d="M3 9h18M3 15h18M9 3v18M15 3v18" />
+              </svg>
+              Tra ngược
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mô tả bàn đang chọn -->
+      <p class="wheel-desc" id="wheel-desc"></p>
+
+      <!-- Panel 1: Đĩa xoay -->
+      <div role="tabpanel" id="panel-wheel" aria-labelledby="tab-wheel">
+        <div class="workspace-grid">
+          <div class="wheel-card">
+            <div class="wheel-stage" id="wheel-stage">
+              <div class="wheel-pointer" aria-hidden="true">
+                <svg width="26" height="22" viewBox="0 0 26 22" fill="none">
+                  <path d="M13 21L2 2h22L13 21z" fill="currentColor" stroke="#FFFFFF" stroke-width="2" />
+                </svg>
+              </div>
+              <div
+                class="wheel-svg-wrap"
+                id="wheel-interactive"
+                tabindex="0"
+                role="slider"
+                aria-label="Đĩa xoay chọn thể bệnh"
+                aria-valuemin="1"
+                aria-valuemax="10"
+                aria-valuenow="1"
+              >
+                <svg id="wheel-svg" viewBox="-260 -260 520 520" class="wheel-svg" aria-hidden="true"></svg>
+                <div class="wheel-hub" id="wheel-hub" aria-hidden="true">
+                  <span class="hub-num" id="hub-num">01</span>
+                  <strong class="hub-title" id="hub-title">Khí Hư</strong>
+                  <span class="hub-sub" id="hub-sub">Bổ khí kiện tỳ</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="wheel-controls">
+              <button type="button" class="btn-icon" id="btn-prev" aria-label="Thể bệnh trước">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M15 18l-6-6 6-6" />
+                </svg>
+                Trước
+              </button>
+
+              <span class="wheel-counter" id="wheel-counter">1 / 10</span>
+
+              <button type="button" class="btn-icon" id="btn-next" aria-label="Thể bệnh tiếp theo">
+                Sau
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                  <path d="M9 18l6-6-6-6" />
+                </svg>
+              </button>
+
+              <button type="button" class="btn-auto" id="btn-auto" aria-pressed="false">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" id="auto-icon">
+                  <path d="M8 5v14l11-7z" />
+                </svg>
+                <span id="auto-label">Tự hành</span>
+              </button>
+            </div>
+            <p class="wheel-hint">Mẹo: Kéo xoay đĩa, bấm thẳng vào ô, hoặc dùng phím mũi tên ← / →.</p>
+          </div>
+
+          <aside class="detail-card" id="detail-wheel" aria-live="polite" aria-label="Chi tiết thể bệnh đang chọn"></aside>
+        </div>
+      </div>
+
+      <!-- Panel 2: Thanh chọn (đọc nhanh theo cột) -->
+      <div role="tabpanel" id="panel-list" aria-labelledby="tab-list" hidden>
+        <div class="list-grid">
+          <div class="selector-card">
+            <div class="selector-header">
+              <h2>Danh sách thể bệnh</h2>
+              <div class="group-chips" id="list-group-chips" role="group" aria-label="Lọc theo nhóm"></div>
+            </div>
+            <div class="selector-list" id="selector-list" role="listbox" aria-label="Chọn thể bệnh"></div>
+          </div>
+          <aside class="detail-card" id="detail-list" aria-live="polite" aria-label="Chi tiết thể bệnh đang chọn"></aside>
+        </div>
+      </div>
+
+      <!-- Panel 3: Tra ngược (ma trận heatmap + tìm kiếm không dấu) -->
+      <div role="tabpanel" id="panel-reverse" aria-labelledby="tab-reverse" hidden>
+        <div class="reverse-panel">
+          <div class="reverse-controls">
+            <label class="field">
+              <span>Tìm kiếm (hỗ trợ không dấu)</span>
+              <input
+                type="search"
+                id="rev-search"
+                placeholder="Ví dụ: dau khop, mat ngu, luoi do..."
+                autocomplete="off"
+              />
+            </label>
+
+            <label class="field">
+              <span>Phạm vi bàn</span>
+              <select id="rev-wheel"></select>
+            </label>
+
+            <label class="field">
+              <span>Xếp hàng theo</span>
+              <select id="rev-axis">
+                <option value="tangPhu">Tạng phủ</option>
+                <option value="lucKinh">Lục kinh</option>
+              </select>
+            </label>
+
+            <button type="button" class="btn-clear" id="rev-clear" hidden>Bỏ lọc</button>
+          </div>
+
+          <div class="active-filters" id="rev-active-filters" aria-live="polite"></div>
+
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="matrix-caption">
+            <table class="matrix-table" id="matrix-table">
+              <caption id="matrix-caption" class="visually-hidden">
+                Ma trận tra ngược giữa tạng phủ hoặc lục kinh và tác nhân gây bệnh
+              </caption>
+              <thead id="matrix-thead"></thead>
+              <tbody id="matrix-tbody"></tbody>
+            </table>
+          </div>
+
+          <section class="reverse-results" aria-live="polite">
+            <div class="results-head">
+              <h2 id="rev-count">0 thể bệnh</h2>
+            </div>
+            <div class="results-grid" id="rev-results"></div>
+          </section>
+        </div>
+      </div>
+
+      <!-- Panel 4: Tý Ngọ, Linh Quy (đĩa xoay theo ngày giờ thực) -->
+      <section id="panel-tyngo" class="tyngo-panel" aria-label="Bàn xoay Tý Ngọ Lưu Chú và Linh Quy Bát Pháp" hidden>
+        <div class="tyngo-timebar">
+          <div class="time-control">
+            <button type="button" class="btn-step" id="tn-prev-day" aria-label="Ngày trước">‹</button>
+            <label class="time-date-wrap">
+              <span class="time-small" id="tn-day-canchi">Ngày —</span>
+              <input type="date" id="tn-date" class="time-date-input" aria-label="Chọn ngày dương lịch" />
+            </label>
+            <button type="button" class="btn-step" id="tn-next-day" aria-label="Ngày sau">›</button>
+          </div>
+
+          <div class="time-control">
+            <button type="button" class="btn-step" id="tn-prev-hour" aria-label="Giờ trước">‹</button>
+            <div class="time-hour-display">
+              <span class="time-small" id="tn-hour-range">—</span>
+              <strong id="tn-hour-canchi">Giờ —</strong>
+            </div>
+            <button type="button" class="btn-step" id="tn-next-hour" aria-label="Giờ sau">›</button>
+          </div>
+
+          <div class="time-actions">
+            <span class="live-badge" id="tn-live-badge" hidden>Đang diễn ra</span>
+            <button type="button" class="btn-now" id="tn-now">Về bây giờ</button>
+          </div>
+        </div>
+
+        <div class="workspace-grid">
+          <div class="wheel-card">
+            <div class="wheel-stage">
+              <div class="wheel-pointer" aria-hidden="true">
+                <svg width="26" height="22" viewBox="0 0 26 22" fill="none">
+                  <path d="M13 21L2 2h22L13 21z" fill="currentColor" stroke="#FFFFFF" stroke-width="2" />
+                </svg>
+              </div>
+              <div
+                class="wheel-svg-wrap"
+                id="tn-wheel-wrap"
+                tabindex="0"
+                role="slider"
+                aria-label="Đĩa xoay 12 canh giờ Tý Ngọ"
+                aria-valuemin="1"
+                aria-valuemax="12"
+                aria-valuenow="1"
+              >
+                <svg id="tn-wheel-svg" viewBox="-260 -260 520 520" class="wheel-svg" aria-hidden="true"></svg>
+                <div class="wheel-hub" aria-hidden="true">
+                  <span class="hub-num" id="tn-hub-chi">Giờ Tý</span>
+                  <strong class="hub-title" id="tn-hub-point">—</strong>
+                  <span class="hub-sub" id="tn-hub-meridian">—</span>
+                </div>
+              </div>
+            </div>
+            <p class="wheel-hint">Kéo xoay đĩa 12 canh giờ, bấm trực tiếp vào múi giờ, hoặc dùng phím ← / →.</p>
+          </div>
+
+          <aside class="detail-card" id="tn-detail" aria-live="polite" aria-label="Huyệt mở theo giờ đang chọn"></aside>
+        </div>
+
+        <div class="tyngo-schedule-card">
+          <div class="schedule-head">
+            <h2 id="tn-schedule-caption">Lịch mở huyệt 12 canh giờ trong ngày (Quản Chính Trai · 120/120 giờ)</h2>
+            <p>
+              <strong>60 Chính khai</strong> (Nạp Giáp) + <strong>36 Phu Thê hỗ dụng</strong> (hợp nhật) + <strong>24 Mẫu Tử điền sung</strong> (bổ Mẫu / tả Tử).
+              Bấm dòng bất kỳ để xoay đĩa tới giờ đó.
+            </p>
+          </div>
+          <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="tn-schedule-caption">
+            <table class="schedule-table" id="tn-schedule-table">
+              <thead>
+                <tr>
+                  <th scope="col">Giờ</th>
+                  <th scope="col">Can Chi</th>
+                  <th scope="col">Tý Ngọ · Quản Chính Trai</th>
+                  <th scope="col">Phép mở</th>
+                  <th scope="col">Nạp Tý</th>
+                  <th scope="col">Linh Quy (Bát Mạch)</th>
+                </tr>
+              </thead>
+              <tbody id="tn-schedule-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container footer-inner">
+        <p>
+          <strong>Lưu ý y khoa:</strong> Toàn bộ nội dung là dữ liệu Đông y kinh điển mẫu phục vụ học tập và minh hoạ giao diện,
+          <strong>không hiển thị liều lượng thuốc</strong> và không thay thế việc thăm khám, chẩn đoán hoặc điều trị của thầy thuốc có chuyên môn.
+        </p>
+        <p class="footer-meta">Kiến trúc mở: 1 khung giao diện + 1 file dữ liệu JSON/JS (dễ thêm bàn mới).</p>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

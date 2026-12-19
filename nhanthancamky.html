@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nhân Thần Cấm Kỵ — Thái Ất Thần Châm</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400;0,600;0,700;1,400&family=Be+Vietnam+Pro:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            paper: {
+              50: '#FCF9F2',
+              100: '#F6EFE0',
+              200: '#EBE0C9',
+              300: '#D9C7A3',
+              800: '#3D3126',
+              900: '#261D15',
+            },
+            cinnabar: {
+              50: '#FDF3F2',
+              100: '#FBE3E0',
+              500: '#C83E31',
+              600: '#A92B20',
+              700: '#8A1F16',
+              800: '#6B1710',
+            },
+            jade: {
+              50: '#F1F8F5',
+              100: '#DCEEE6',
+              600: '#2E6F56',
+              700: '#235643',
+              800: '#193E30',
+            },
+            gold: {
+              400: '#D4A84F',
+              500: '#B8892D',
+              600: '#946B1E',
+            }
+          },
+          fontFamily: {
+            serif: ['"Noto Serif"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #F6EFE0;
+      background-image: 
+        radial-gradient(rgba(184, 137, 45, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(61, 49, 38, 0.04) 1px, #F6EFE0 0);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
+      color: #261D15;
+    }
+
+    .scroll-card {
+      background: linear-gradient(180deg, #FCF9F2 0%, #F9F3E6 100%);
+      border: 1px solid #D9C7A3;
+      box-shadow: 0 4px 20px -4px rgba(38, 29, 21, 0.08), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    }
+
+    .seal-stamp {
+      border: 2px solid #A92B20;
+      color: #A92B20;
+      background: rgba(169, 43, 32, 0.05);
+      box-shadow: inset 0 0 0 1px rgba(169, 43, 32, 0.25);
+    }
+
+    @keyframes pulseCinnabar {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.92;
+      }
+      50% {
+        transform: scale(1.22);
+        opacity: 0.55;
+      }
+    }
+
+    .hotspot-active {
+      animation: pulseCinnabar 2s infinite ease-in-out;
+      transform-box: fill-box;
+      transform-origin: center;
+      cursor: pointer;
+    }
+
+    .hotspot-normal {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .hotspot-normal:hover {
+      fill: #D4A84F;
+      fill-opacity: 0.65;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #EBE0C9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #B8892D;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- Toast / Banner Nhắc Nhở Tự Động -->
+  <div id="reminderBanner" class="fixed top-4 right-4 z-50 max-w-md w-[calc(100%-2rem)] transform transition-all duration-300 translate-y-[-140%] opacity-0">
+    <div class="bg-paper-900 text-paper-50 border-2 border-cinnabar-500 rounded-xl shadow-2xl p-4 flex items-start gap-3">
+      <div class="w-10 h-10 rounded-lg bg-cinnabar-600 flex items-center justify-center shrink-0 text-white font-serif font-bold text-lg">
+        神
+      </div>
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs uppercase tracking-wider text-gold-400 font-semibold" id="bannerBadge">Nhắc Nhở Chuyển Canh Giờ</span>
+          <button onclick="hideBanner()" class="text-paper-300 hover:text-white text-sm px-1.5 py-0.5 rounded">✕</button>
+        </div>
+        <h4 class="font-serif font-bold text-base text-white mt-0.5" id="bannerTitle">Đã sang giờ Thân (15h–17h)</h4>
+        <p class="text-xs text-paper-200 mt-1 leading-relaxed" id="bannerBody">Nhân thần hiện ngự tại vùng Tim và các vị trí theo ngày.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="border-b border-paper-300 bg-paper-50/90 backdrop-blur-md sticky top-0 z-30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3.5 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
+      <div class="flex items-center gap-3.5">
+        <div class="seal-stamp w-11 h-11 rounded-lg flex flex-col items-center justify-center shrink-0 select-none">
+          <span class="font-serif font-bold text-sm leading-none">人神</span>
+          <span class="font-serif font-bold text-xs leading-none mt-0.5">禁忌</span>
+        </div>
+        <div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <h1 class="font-serif font-bold text-lg sm:text-xl text-paper-900 tracking-tight">
+              Nhân Thần Cấm Kỵ
+            </h1>
+            <span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-cinnabar-100 text-cinnabar-700 border border-cinnabar-500/30">
+              Thái Ất Thần Châm &amp; Châm Cứu Đại Thành
+            </span>
+          </div>
+          <p class="text-xs text-paper-800/80 mt-0.5">
+            Hệ thống tự động cảnh báo vị trí Nhân Thần ngự theo Thời Thần, Nhật Thần, Can Chi &amp; Tứ Quý
+          </p>
+        </div>
+      </div>
+
+      <!-- Auto-Reminder Controls -->
+      <div class="flex flex-wrap items-center gap-2">
+        <button id="toggleAutoRemindBtn" onclick="toggleAutoReminder()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition shadow-sm bg-jade-700 text-white border-jade-800 hover:bg-jade-800">
+          <span id="autoRemindDot" class="w-2 h-2 rounded-full bg-emerald-300 animate-ping"></span>
+          <span id="autoRemindLabel">Tự động nhắc chuyển giờ: BẬT</span>
+        </button>
+        <button onclick="testReminder()" class="px-3 py-2 rounded-lg text-xs font-medium bg-paper-100 hover:bg-paper-200 text-paper-900 border border-paper-300 transition" title="Nghe thử tiếng chuông và xem thông báo nhắc">
+          🔔 Thử chuông nhắc
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- 1. Thanh Thời Gian Thực & Bộ Chọn Ngày Giờ -->
+    <section class="scroll-card rounded-2xl p-4 sm:p-5">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+        
+        <!-- Đồng hồ & Can Chi hiện tại -->
+        <div class="lg:col-span-7 flex flex-col sm:flex-row sm:items-center gap-4 border-b lg:border-b-0 lg:border-r border-paper-300 pb-4 lg:pb-0 lg:pr-5">
+          <div class="bg-paper-900 text-paper-50 rounded-xl px-4 py-3 text-center sm:min-w-[165px] border border-gold-500/40 shadow-inner">
+            <div class="text-[11px] uppercase tracking-widest text-gold-400 font-medium" id="modeBadge">THỜI GIAN THỰC</div>
+            <div class="font-serif text-2xl sm:text-3xl font-bold tracking-wider mt-0.5 tabular-nums" id="liveClock">--:--:--</div>
+            <div class="text-xs text-paper-300 mt-1" id="solarDateDisplay">--/--/----</div>
+          </div>
+
+          <div class="flex-1 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+            <div class="bg-paper-100/80 border border-paper-300 rounded-xl p-2.5">
+              <div class="text-[11px] text-paper-800/70">Ngày Âm Lịch</div>
+              <div class="font-serif font-bold text-base text-cinnabar-700 mt-0.5" id="lunarDayText">Mùng --</div>
+              <div class="text-[11px] text-paper-800/80 truncate" id="lunarMonthYearText">Tháng --</div>
+            </div>
+
+            <div class="bg-paper-100/80 border border-paper-300 rounded-xl p-2.5">
+              <div class="text-[11px] text-paper-800/70">Can Chi Ngày</div>
+              <div class="font-serif font-bold text-base text-paper-900 mt-0.5" id="dayCanChiText">-- --</div>
+              <div class="text-[11px] text-paper-800/80" id="canChiSplitText">Can: -- | Chi: --</div>
+            </div>
+
+            <div class="bg-paper-100/80 border border-paper-300 rounded-xl p-2.5">
+              <div class="text-[11px] text-paper-800/70">Canh Giờ Hiện Tại</div>
+              <div class="font-serif font-bold text-base text-cinnabar-700 mt-0.5" id="currentHourChiText">Giờ --</div>
+              <div class="text-[11px] text-paper-800/80" id="hourRangeText">(--h - --h)</div>
+            </div>
+
+            <div class="bg-paper-100/80 border border-paper-300 rounded-xl p-2.5">
+              <div class="text-[11px] text-paper-800/70">Tiết / Bốn Mùa</div>
+              <div class="font-serif font-bold text-base text-paper-900 mt-0.5" id="seasonText">Mùa --</div>
+              <div class="text-[11px] text-paper-800/80" id="seasonRuleShort">--</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bộ điều chỉnh tra cứu theo lịch hẹn hoặc thủ công -->
+        <div class="lg:col-span-5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-paper-900 flex items-center gap-1.5">
+              <span>📅</span> Tra cứu lịch hẹn / Đối chiếu thủ công
+            </span>
+            <button onclick="resetToNow()" class="text-xs font-semibold text-cinnabar-700 hover:text-cinnabar-800 underline underline-offset-2">
+              ↺ Về hiện tại thực tế
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            <div>
+              <label class="block text-[10px] text-paper-800/75 mb-0.5">Chọn Ngày Dương</label>
+              <input type="date" id="solarDateInput" onchange="onSolarInputChange()" class="w-full text-xs bg-white border border-paper-300 rounded-lg px-2 py-1.5 text-paper-900 focus:outline-none focus:border-cinnabar-600" />
+            </div>
+            <div>
+              <label class="block text-[10px] text-paper-800/75 mb-0.5">Chọn Canh Giờ</label>
+              <select id="hourChiSelect" onchange="onManualOverride()" class="w-full text-xs bg-white border border-paper-300 rounded-lg px-2 py-1.5 text-paper-900 focus:outline-none focus:border-cinnabar-600"></select>
+            </div>
+            <div class="col-span-2 sm:col-span-1">
+              <label class="block text-[10px] text-paper-800/75 mb-0.5">Ngày Âm (1–30)</label>
+              <select id="lunarDaySelect" onchange="onManualOverride()" class="w-full text-xs bg-white border border-paper-300 rounded-lg px-2 py-1.5 text-paper-900 focus:outline-none focus:border-cinnabar-600"></select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-2">
+            <div>
+              <label class="block text-[10px] text-paper-800/75 mb-0.5">Thiên Can Ngày</label>
+              <select id="dayCanSelect" onchange="onManualOverride()" class="w-full text-xs bg-white border border-paper-300 rounded-lg px-2 py-1.5 text-paper-900 focus:outline-none focus:border-cinnabar-600"></select>
+            </div>
+            <div>
+              <label class="block text-[10px] text-paper-800/75 mb-0.5">Địa Chi Ngày</label>
+              <select id="dayChiSelect" onchange="onManualOverride()" class="w-full text-xs bg-white border border-paper-300 rounded-lg px-2 py-1.5 text-paper-900 focus:outline-none focus:border-cinnabar-600"></select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Dashboard Cảnh Báo 5 Tầng Nhân Thần -->
+    <section class="scroll-card rounded-2xl p-4 sm:p-6 border-t-4 border-t-cinnabar-600">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+        <div>
+          <h2 class="font-serif font-bold text-lg sm:text-xl text-paper-900 flex items-center gap-2">
+            <span class="inline-block w-2.5 h-2.5 rounded-full bg-cinnabar-600"></span>
+            Vị Trí Nhân Thần Đang Ngự (Cấm Kỵ Châm Cứu)
+          </h2>
+          <p class="text-xs text-paper-800/80 mt-0.5">
+            Tổng hợp đồng thời 5 tầng quy luật tại thời điểm đang chọn. Tránh châm sâu hoặc cứu mạnh vào các vùng này trừ trường hợp cấp cứu.
+          </p>
+        </div>
+        <div id="day15AlertPill" class="hidden px-3 py-1.5 rounded-lg bg-cinnabar-600 text-white text-xs font-bold shadow">
+          ⚠ NGÀY RẰM (15 ÂM LỊCH): NHÂN THẦN Ở KHẮP TOÀN THÂN
+        </div>
+      </div>
+
+      <!-- 5 Cards Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5" id="fiveLayersContainer">
+        <!-- Populated by JS -->
+      </div>
+
+      <!-- Tổng hợp danh sách vùng cơ thể đang cấm -->
+      <div class="mt-4 pt-4 border-t border-paper-300 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-1.5" id="activeZonesBadges">
+          <!-- Populated by JS -->
+        </div>
+        <div class="text-[11px] italic text-paper-800/80 shrink-0">
+          “Duy cấp chứng bất đắc bất tòng quyền nhĩ” — <i>Thái Ất Thần Châm</i>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Sơ Đồ Cơ Thể Trực Quan & Bộ Kiểm Tra Huyệt Lâm Sàng -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+      
+      <!-- Sơ đồ cơ thể người SVG (7 cols) -->
+      <div class="lg:col-span-7 scroll-card rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+          <div>
+            <h3 class="font-serif font-bold text-base sm:text-lg text-paper-900">
+              Sơ Đồ Giải Phẫu Nhân Thần Trực Quan
+            </h3>
+            <p class="text-xs text-paper-800/75">
+              Các điểm đỏ chu sa đang nhấp nháy là vị trí Nhân Thần ngự. Chạm vào từng điểm để xem chi tiết.
+            </p>
+          </div>
+          <div class="flex items-center gap-3 text-[11px]">
+            <span class="flex items-center gap-1.5 font-medium text-cinnabar-700">
+              <span class="w-3 h-3 rounded-full bg-cinnabar-600 inline-block"></span> Đang cấm kỵ
+            </span>
+            <span class="flex items-center gap-1.5 text-paper-800/70">
+              <span class="w-3 h-3 rounded-full bg-gold-400/50 border border-gold-600 inline-block"></span> Vùng bình thường
+            </span>
+          </div>
+        </div>
+
+        <!-- SVG Canvas Container -->
+        <div class="relative flex-1 bg-paper-50 border border-paper-300 rounded-xl p-3 flex flex-col items-center justify-center min-h-[430px]">
+          <svg id="bodyMapSvg" viewBox="0 0 560 460" class="w-full max-w-[540px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <radialGradient id="cinnabarGlow" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#C83E31" stop-opacity="0.95" />
+                <stop offset="60%" stop-color="#C83E31" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#C83E31" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- Nhãn Mặt Trước & Mặt Sau -->
+            <text x="145" y="24" text-anchor="middle" fill="#3D3126" font-family="Noto Serif, serif" font-weight="700" font-size="13">MẶT TRƯỚC (ÂM DIỆN)</text>
+            <text x="415" y="24" text-anchor="middle" fill="#3D3126" font-family="Noto Serif, serif" font-weight="700" font-size="13">MẶT SAU (DƯƠNG DIỆN)</text>
+            <line x1="280" y1="15" x2="280" y2="445" stroke="#D9C7A3" stroke-dasharray="4 4" stroke-width="1.2" />
+
+            <!-- ================= MẶT TRƯỚC (Trái: tâm x=145) ================= -->
+            <g id="frontSilhouette" fill="#EFE4CE" stroke="#8C7355" stroke-width="1.6" stroke-linejoin="round">
+              <!-- Đầu -->
+              <ellipse cx="145" cy="64" rx="22" ry="27" />
+              <!-- Tai trái/phải -->
+              <ellipse cx="121" cy="65" rx="3.5" ry="7" />
+              <ellipse cx="169" cy="65" rx="3.5" ry="7" />
+              <!-- Cổ -->
+              <path d="M136 90 L136 108 L154 108 L154 90 Z" />
+              <!-- Thân trên & Bụng -->
+              <path d="M104 112 Q145 104 186 112 L178 195 L174 248 L116 248 L112 195 Z" />
+              <!-- Tay trái (nhìn đối diện bên phải) -->
+              <path d="M186 112 L206 168 L218 222 L226 242 L214 246 L204 224 L190 172 L179 132 Z" />
+              <!-- Tay phải (nhìn đối diện bên trái) -->
+              <path d="M104 112 L84 168 L72 222 L64 242 L76 246 L86 224 L100 172 L111 132 Z" />
+              <!-- Chân trái & phải -->
+              <path d="M116 248 L143 248 L141 335 L137 415 L146 432 L123 434 L123 415 L118 335 Z" />
+              <path d="M147 248 L174 248 L172 335 L167 415 L167 434 L144 432 L153 415 L149 335 Z" />
+            </g>
+
+            <!-- Đường nét giải phẫu mờ mặt trước -->
+            <g stroke="#B89F7D" stroke-width="1" fill="none" opacity="0.7">
+              <!-- Mắt, mũi, miệng -->
+              <line x1="134" y1="60" x2="140" y2="60" />
+              <line x1="150" y1="60" x2="156" y2="60" />
+              <line x1="145" y1="61" x2="145" y2="70" />
+              <line x1="139" y1="77" x2="151" y2="77" />
+              <!-- Ngực & Rốn -->
+              <path d="M122 138 Q134 146 144 138" />
+              <path d="M146 138 Q156 146 168 138" />
+              <circle cx="145" cy="204" r="2.2" />
+            </g>
+
+            <!-- ================= MẶT SAU (Phải: tâm x=415) ================= -->
+            <g id="backSilhouette" fill="#EFE4CE" stroke="#8C7355" stroke-width="1.6" stroke-linejoin="round">
+              <!-- Đầu -->
+              <ellipse cx="415" cy="64" rx="22" ry="27" />
+              <!-- Cổ gáy -->
+              <path d="M406 90 L406 108 L424 108 L424 90 Z" />
+              <!-- Lưng & Mông -->
+              <path d="M374 112 Q415 104 456 112 L448 195 L444 248 L386 248 L382 195 Z" />
+              <!-- Tay -->
+              <path d="M456 112 L476 168 L488 222 L496 242 L484 246 L474 224 L460 172 L449 132 Z" />
+              <path d="M374 112 L354 168 L342 222 L334 242 L346 246 L356 224 L370 172 L381 132 Z" />
+              <!-- Chân -->
+              <path d="M386 248 L413 248 L411 335 L407 415 L412 433 L391 433 L393 415 L388 335 Z" />
+              <path d="M417 248 L444 248 L442 335 L437 415 L439 433 L418 433 L423 415 L419 335 Z" />
+            </g>
+
+            <!-- Đường cột sống & nếp mông mặt sau -->
+            <g stroke="#B89F7D" stroke-width="1.1" fill="none" opacity="0.75">
+              <line x1="415" y1="92" x2="415" y2="232" stroke-dasharray="3 2" />
+              <path d="M388 242 Q401 250 415 242 Q429 250 442 242" />
+            </g>
+
+            <!-- Container cho các điểm Hotspot tương tác -->
+            <g id="bodyHotspotsLayer"></g>
+          </svg>
+
+          <!-- Hộp thông tin vùng đang chọn trên sơ đồ -->
+          <div id="hotspotDetailBox" class="w-full mt-2 bg-paper-100 border border-paper-300 rounded-lg px-3.5 py-2.5 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <span class="font-bold text-paper-900" id="selectedZoneTitle">Chạm vào một điểm trên cơ thể để xem chi tiết</span>
+              <p class="text-paper-800/80 mt-0.5" id="selectedZoneDesc">Các vùng có viền đỏ chu sa nhấp nháy đang có Nhân Thần ngự trong ngày/giờ này.</p>
+            </div>
+            <span id="selectedZoneStatus" class="shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-paper-200 text-paper-800">
+              Tra cứu trực quan
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bộ kiểm tra huyệt lâm sàng (5 cols) -->
+      <div class="lg:col-span-5 scroll-card rounded-2xl p-4 sm:p-5 flex flex-col">
+        <div class="mb-3">
+          <h3 class="font-serif font-bold text-base sm:text-lg text-paper-900 flex items-center gap-2">
+            <span>🩺</span> Kiểm Tra Huyệt Dự Định Châm
+          </h3>
+          <p class="text-xs text-paper-800/75 mt-0.5">
+            Nhập tên huyệt hoặc vùng định châm để đối chiếu nhanh với tất cả quy tắc Nhân Thần hiện tại.
+          </p>
+        </div>
+
+        <!-- Search Input -->
+        <div class="relative mb-3">
+          <input
+            type="text"
+            id="acupointSearchInput"
+            oninput="filterAcupoints()"
+            placeholder="Ví dụ: Túc Tam Lý, Hợp Cốc, Thận Du, Trung Quản..."
+            class="w-full text-sm bg-white border border-paper-300 rounded-xl pl-9 pr-8 py-2.5 text-paper-900 placeholder-paper-800/40 focus:outline-none focus:border-cinnabar-600 shadow-sm"
+          />
+          <span class="absolute left-3 top-3 text-paper-800/50 text-sm">🔍</span>
+          <button onclick="clearAcupointSearch()" class="absolute right-2.5 top-2.5 text-xs text-paper-800/50 hover:text-paper-900 px-1.5 py-0.5">✕</button>
+        </div>
+
+        <!-- Quick chips -->
+        <div class="flex flex-wrap gap-1.5 mb-3" id="quickAcupointChips">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- Kết quả kiểm tra danh sách huyệt -->
+        <div class="flex-1 overflow-y-auto max-h-[340px] space-y-2 pr-1" id="acupointResultsList">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Bảng Tra Toàn Tập & Nguyên Tắc Lâm Sàng -->
+    <section class="scroll-card rounded-2xl p-4 sm:p-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-paper-300 pb-3.5 mb-4">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-paper-900">
+            Điển Tịch Toàn Tập — Bảng Tra Nhân Thần &amp; Nguyên Tắc Ứng Biến
+          </h3>
+          <p class="text-xs text-paper-800/75 mt-0.5">
+            Trích lục nguyên bản từ <i>Thái Ất Thần Châm</i> (mục 6) và <i>Châm Cứu Đại Thành</i>
+          </p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap gap-1.5 bg-paper-200/70 p-1 rounded-xl">
+          <button onclick="switchReferenceTab('days30')" id="tab-days30" class="ref-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-900 text-paper-50 transition">
+            30 Ngày Âm Lịch
+          </button>
+          <button onclick="switchReferenceTab('hours12')" id="tab-hours12" class="ref-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-paper-800 hover:bg-paper-300/60 transition">
+            12 Canh Giờ &amp; Can Chi
+          </button>
+          <button onclick="switchReferenceTab('nineParts')" id="tab-nineParts" class="ref-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-paper-800 hover:bg-paper-300/60 transition">
+            Cửu Bộ &amp; Thập Nhị Bộ
+          </button>
+          <button onclick="switchReferenceTab('principles')" id="tab-principles" class="ref-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-paper-800 hover:bg-paper-300/60 transition">
+            Y Lý &amp; Cấp Cứu
+          </button>
+        </div>
+      </div>
+
+      <!-- Tab Content Container -->
+      <div id="referenceTabContent" class="text-sm">
+        <!-- Populated by JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-paper-300 bg-paper-100/80 py-4 px-4 text-center text-xs text-paper-800/75 mt-8">
+    <p>
+      Công cụ hỗ trợ tra cứu lâm sàng Y Học Cổ Truyền dựa trên <strong>Thái Ất Thần Châm</strong> &amp; <strong>Châm Cứu Đại Thành</strong>.
+    </p>
+    <p class="mt-1 text-[11px]">
+      Lưu ý: Các quy tắc cấm kỵ dùng để tham khảo phòng tránh hao tổn chính khí; khi gặp chứng cấp cứu vẫn ưu tiên cứu người làm trọng.
+    </p>
+  </footer>
+
+  <!-- ================= JAVASCRIPT LOGIC ================= -->
+  <script>
+    /**
+     * 1. THUẬT TOÁN CHUYỂN ĐỔI DƯƠNG LỊCH <-> ÂM LỊCH VIỆT NAM (MÚI GIỜ UTC+7)
+     * Dựa trên thuật toán thiên văn chuẩn của Hồ Ngọc Đức (tính sóc, trung khí, tháng nhuận).
+     */
+    const PI = Math.PI;
+
+    function INT(d) {
+      return Math.floor(d);
+    }
+
+    function jdFromDate(dd, mm, yy) {
+      let a = INT((14 - mm) / 12);
+      let y = yy + 4800 - a;
+      let m = mm + 12 * a - 3;
+      let jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - INT(y / 100) + INT(y / 400) - 32045;
+      if (jd < 2299161) {
+        jd = dd + INT((153 * m + 2) / 5) + 365 * y + INT(y / 4) - 32083;
+      }
+      return jd;
+    }
+
+    function getNewMoonDay(k, timeZone) {
+      let T = k / 1236.85;
+      let T2 = T * T;
+      let T3 = T2 * T;
+      let dr = PI / 180;
+      let Jd1 = 2415020.75933 + 29.53058868 * k + 0.0001178 * T2 - 0.000000155 * T3;
+      Jd1 = Jd1 + 0.00033 * Math.sin((166.56 + 132.87 * T - 0.009173 * T2) * dr);
+      let M = 359.2242 + 29.10535608 * k - 0.0000333 * T2 - 0.00000347 * T3;
+      let Mpr = 306.0253 + 385.81691806 * k + 0.0107306 * T2 + 0.00001236 * T3;
+      let F = 21.2964 + 390.67050646 * k - 0.0016528 * T2 - 0.00000239 * T3;
+      let C1 = (0.1734 - 0.000393 * T) * Math.sin(M * dr) + 0.0021 * Math.sin(2 * dr * M);
+      C1 = C1 - 0.4068 * Math.sin(Mpr * dr) + 0.0161 * Math.sin(dr * 2 * Mpr);
+      C1 = C1 - 0.0004 * Math.sin(dr * 3 * Mpr);
+      C1 = C1 + 0.0104 * Math.sin(dr * 2 * F) - 0.0051 * Math.sin(dr * (M + Mpr));
+      C1 = C1 - 0.0074 * Math.sin(dr * (M - Mpr)) + 0.0004 * Math.sin(dr * (2 * F + M));
+      C1 = C1 - 0.0004 * Math.sin(dr * (2 * F - M)) - 0.0006 * Math.sin(dr * (2 * F + Mpr));
+      C1 = C1 + 0.0010 * Math.sin(dr * (2 * F - Mpr)) + 0.0005 * Math.sin(dr * (2 * Mpr + M));
+      let deltat;
+      if (T < -11) {
+        deltat = 0.001 + 0.000839 * T + 0.0002261 * T2 - 0.00000845 * T3 - 0.000000081 * T * T3;
+      } else {
+        deltat = -0.000278 + 0.000265 * T + 0.000262 * T2;
+      }
+      let JdNew = Jd1 + C1 - deltat;
+      return INT(JdNew + 0.5 + timeZone / 24);
+    }
+
+    function getSunLongitude(jdn, timeZone) {
+      let T = (jdn - 2451545.5 - timeZone / 24) / 36525;
+      let T2 = T * T;
+      let dr = PI / 180;
+      let M = 357.52910 + 35999.05030 * T - 0.0001559 * T2 - 0.00000048 * T * T2;
+      let L0 = 280.46645 + 36000.76983 * T + 0.0003032 * T2;
+      let DL = (1.914600 - 0.004817 * T - 0.000014 * T2) * Math.sin(dr * M);
+      DL = DL + (0.019993 - 0.000101 * T) * Math.sin(dr * 2 * M) + 0.000290 * Math.sin(dr * 3 * M);
+      let L = L0 + DL;
+      L = L * dr;
+      L = L - PI * 2 * (INT(L / (PI * 2)));
+      return INT(L / PI * 6);
+    }
+
+    function getLunarMonth11(yy, timeZone) {
+      let off = jdFromDate(31, 12, yy) - 2415021;
+      let k = INT(off / 29.530588853);
+      let nm = getNewMoonDay(k, timeZone);
+      let sunLong = getSunLongitude(nm, timeZone);
+      if (sunLong >= 9) {
+        nm = getNewMoonDay(k - 1, timeZone);
+      }
+      return nm;
+    }
+
+    function getLeapMonthOffset(a11, timeZone) {
+      let k = INT((a11 - 2415021.076998695) / 29.530588853 + 0.5);
+      let last = 0;
+      let i = 1;
+      let arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+      do {
+        last = arc;
+        i++;
+        arc = getSunLongitude(getNewMoonDay(k + i, timeZone), timeZone);
+      } while (arc != last && i < 14);
+      return i - 1;
+    }
+
+    function convertSolar2Lunar(dd, mm, yy, timeZone = 7) {
+      let dayNumber = jdFromDate(dd, mm, yy);
+      let k = INT((dayNumber - 2415021.076998695) / 29.530588853);
+      let monthStart = getNewMoonDay(k + 1, timeZone);
+      if (monthStart > dayNumber) {
+        monthStart = getNewMoonDay(k, timeZone);
+      }
+      let a11 = getLunarMonth11(yy, timeZone);
+      let b11 = a11;
+      let lunarYear;
+      if (a11 >= monthStart) {
+        lunarYear = yy;
+        a11 = getLunarMonth11(yy - 1, timeZone);
+      } else {
+        lunarYear = yy + 1;
+        b11 = getLunarMonth11(yy + 1, timeZone);
+      }
+      let lunarDay = dayNumber - monthStart + 1;
+      let diff = INT((monthStart - a11) / 29);
+      let lunarLeap = 0;
+      let lunarMonth = diff + 11;
+      if (b11 - a11 > 365) {
+        let leapMonthDiff = getLeapMonthOffset(a11, timeZone);
+        if (diff >= leapMonthDiff) {
+          lunarMonth = diff + 10;
+          if (diff == leapMonthDiff) {
+            lunarLeap = 1;
+          }
+        }
+      }
+      if (lunarMonth > 12) {
+        lunarMonth = lunarMonth - 12;
+      }
+      if (lunarMonth >= 11 && diff < 4) {
+        lunarYear -= 1;
+      }
+      return {
+        day: lunarDay,
+        month: lunarMonth,
+        year: lunarYear,
+        leap: lunarLeap,
+        jd: dayNumber
+      };
+    }
+
+    /**
+     * 2. CƠ SỞ DỮ LIỆU Y HỌC CỔ TRUYỀN (THÁI ẤT THẦN CHÂM & CHÂM CỨU ĐẠI THÀNH)
+     */
+    const THIEN_CAN = ["Giáp", "Ất", "Bính", "Đinh", "Mậu", "Kỷ", "Canh", "Tân", "Nhâm", "Quý"];
+    const DIA_CHI = ["Tý", "Sửu", "Dần", "Mão", "Thìn", "Tỵ", "Ngọ", "Mùi", "Thân", "Dậu", "Tuất", "Hợi"];
+
+    // 30 Ngày Âm Lịch (Thái Ất Thần Châm - mục 6)
+    const LUNAR_DAY_RULES = {
+      1:  { location: "Ngón chân cái", detail: "Nhân thần tại túc đại chỉ (ngón chân cái). Kiêng châm cứu các huyệt như Ẩn Bạch, Đại Đôn.", zones: ["big_toe"] },
+      2:  { location: "Mắt cá ngoài", detail: "Nhân thần tại ngoại khóa (mắt cá ngoài). Kiêng châm vùng Côn Lôn, Thân Mạch, Khâu Khư.", zones: ["ankle_outer"] },
+      3:  { location: "Mặt trong đùi", detail: "Nhân thần tại cổ nội (mặt trong đùi). Kiêng châm vùng Cơ Môn, Huyết Hải, Âm Bao.", zones: ["inner_thigh"] },
+      4:  { location: "Thắt lưng", detail: "Nhân thần tại yêu (thắt lưng). Kiêng châm Thận Du, Mệnh Môn, Yêu Dương Quan.", zones: ["lower_back"] },
+      5:  { location: "Miệng", detail: "Nhân thần tại khẩu (miệng). Kiêng châm Địa Thương, Thừa Tương, Thủy Câu (Nhân Trung).", zones: ["mouth"] },
+      6:  { location: "Bàn tay", detail: "Nhân thần tại thủ (bàn tay). Kiêng châm Hợp Cốc, Lao Cung, Hậu Khê, Bát Tà.", zones: ["hand"] },
+      7:  { location: "Mắt cá trong", detail: "Nhân thần tại nội khóa (mắt cá trong). Kiêng châm Thái Khê, Chiếu Hải, Tam Âm Giao, Thương Khâu.", zones: ["ankle_inner"] },
+      8:  { location: "Cổ tay", detail: "Nhân thần tại oản (cổ tay). Kiêng châm Thái Uyên, Thần Môn, Đại Lăng, Dương Trì, Liệt Khuyết.", zones: ["wrist"] },
+      9:  { location: "Xương cùng (khào)", detail: "Nhân thần tại khào (xương cùng cụt). Kiêng châm Trường Cường, Bát Liêu.", zones: ["sacrum"] },
+      10: { location: "Thắt lưng và lưng", detail: "Nhân thần tại yêu bối (thắt lưng và lưng). Kiêng châm các huyệt Du vùng lưng và thắt lưng.", zones: ["lower_back", "upper_back"] },
+      11: { location: "Sống mũi", detail: "Nhân thần tại tỵ trụ (sống mũi). Kiêng châm Tố Liêu, Nghinh Hương, Ấn Đường.", zones: ["nose"] },
+      12: { location: "Chân tóc", detail: "Nhân thần tại phát tế (chân tóc). Kiêng châm Thần Đình, Đầu Duy, Phong Trì, Á Môn.", zones: ["hairline", "head"] },
+      13: { location: "Răng", detail: "Nhân thần tại nha xỉ (răng). Kiêng châm Giáp Xa, Hạ Quan, Nghinh Hương.", zones: ["mouth"] },
+      14: { location: "Vị quản (dạ dày)", detail: "Nhân thần tại vị quản (vùng thượng vị, dạ dày). Kiêng châm Trung Quản, Thượng Quản, Lương Môn.", zones: ["stomach"] },
+      15: { location: "Khắp toàn thân", detail: "Ngày Rằm khí huyết biến động mạnh, Nhân thần biến khắp toàn thân — đại kỵ châm cứu thông thường.", zones: ["whole_body"] },
+      16: { location: "Ngực", detail: "Nhân thần tại hung (ngực). Kiêng châm Đản Trung, Thiên Trì, Nhũ Căn, Trung Phủ.", zones: ["chest"] },
+      17: { location: "Huyệt Khí Xung", detail: "Nhân thần tại huyệt Khí Xung (vùng bẹn trên xương mu, kinh Túc Dương Minh Vị).", zones: ["groin_qichong"] },
+      18: { location: "Mặt trong đùi", detail: "Nhân thần tại cổ nội (mặt trong đùi). Kiêng châm vùng Cơ Môn, Huyết Hải, Túc Ngũ Lý.", zones: ["inner_thigh"] },
+      19: { location: "Bàn chân", detail: "Nhân thần tại túc (bàn chân). Kiêng châm Dũng Tuyền, Thái Xung, Công Tôn, Bát Phong.", zones: ["foot"] },
+      20: { location: "Mắt cá trong", detail: "Nhân thần tại nội khóa (mắt cá trong). Kiêng châm Thái Khê, Phục Lưu, Tam Âm Giao.", zones: ["ankle_inner"] },
+      21: { location: "Ngón tay út", detail: "Nhân thần tại thủ tiểu chỉ (ngón tay út). Kiêng châm Thiếu Trạch, Thiếu Xung.", zones: ["little_finger"] },
+      22: { location: "Mắt cá ngoài", detail: "Nhân thần tại ngoại khóa (mắt cá ngoài). Kiêng châm Côn Lôn, Thân Mạch, Huyền Chung.", zones: ["ankle_outer"] },
+      23: { location: "Gan và bàn chân", detail: "Nhân thần tại can cập túc (tạng Can và bàn chân). Kiêng châm Can Du, Kỳ Môn, Thái Xung, Hành Gian.", zones: ["liver_flank", "foot"] },
+      24: { location: "Kinh Thủ Dương Minh", detail: "Nhân thần tại kinh Thủ Dương Minh Đại Trường (từ ngón trỏ dọc mặt ngoài cánh tay lên vai, mũi).", zones: ["hand", "wrist", "elbow", "shoulder"] },
+      25: { location: "Kinh Túc Dương Minh", detail: "Nhân thần tại kinh Túc Dương Minh Vị (từ mặt xuống ngực bụng, mặt trước đùi, cẳng chân, mu bàn chân).", zones: ["stomach", "thigh", "knee", "shin", "foot_dorsum"] },
+      26: { location: "Ngực", detail: "Nhân thần tại hung (ngực). Kiêng châm Đản Trung, Hoa Cái, Tử Cung.", zones: ["chest"] },
+      27: { location: "Đầu gối", detail: "Nhân thần tại tất (đầu gối). Kiêng châm Độc Tỵ, Tất Nhãn, Dương Lăng Tuyền, Hạc Đỉnh.", zones: ["knee"] },
+      28: { location: "Bộ phận sinh dục", detail: "Nhân thần tại âm (bộ phận sinh dục / vùng hạ bộ). Kiêng châm Hội Âm, Khúc Cốt.", zones: ["genitals"] },
+      29: { location: "Đầu gối và cẳng chân", detail: "Nhân thần tại tất hĩnh (đầu gối và cẳng chân). Kiêng châm Túc Tam Lý, Dương Lăng Tuyền, Tam Âm Giao.", zones: ["knee", "shin"] },
+      30: { location: "Mu bàn chân", detail: "Nhân thần tại túc phu (mu bàn chân). Kiêng châm Xung Dương, Giải Khê, Thái Xung, Lâm Khấp.", zones: ["foot_dorsum", "foot"] }
+    };
+
+    // 12 Canh Giờ (Châm Cứu Đại Thành)
+    const HOUR_CHI_RULES = [
+      { chi: "Tý",   range: "23:00 – 00:59", location: "Mắt cá chân", detail: "Giờ Tý Nhân thần tại mắt cá chân (nội/ngoại khóa).", zones: ["ankle_inner", "ankle_outer"] },
+      { chi: "Sửu",  range: "01:00 – 02:59", location: "Đầu",         detail: "Giờ Sửu Nhân thần tại đầu (Bách Hội, Thượng Tinh, Đầu Duy...).", zones: ["head"] },
+      { chi: "Dần",  range: "03:00 – 04:59", location: "Mắt",         detail: "Giờ Dần Nhân thần tại mắt (Tình Minh, Toản Trúc, Đồng Tử Liêu...).", zones: ["eyes"] },
+      { chi: "Mão",  range: "05:00 – 06:59", location: "Mặt",         detail: "Giờ Mão Nhân thần tại mặt (Tứ Bạch, Quyền Liêu, Giáp Xa...).", zones: ["face", "mouth", "nose"] },
+      { chi: "Thìn", range: "07:00 – 08:59", location: "Gáy",         detail: "Giờ Thìn Nhân thần tại gáy (Phong Phủ, Phong Trì, Thiên Trụ, Đại Chùy).", zones: ["nape"] },
+      { chi: "Tỵ",   range: "09:00 – 10:59", location: "Bàn tay",     detail: "Giờ Tỵ Nhân thần tại bàn tay (Hợp Cốc, Lao Cung, Hậu Khê...).", zones: ["hand"] },
+      { chi: "Ngọ",  range: "11:00 – 12:59", location: "Ngực",        detail: "Giờ Ngọ Nhân thần tại ngực (Đản Trung, Trung Phủ, Nhũ Căn...).", zones: ["chest"] },
+      { chi: "Mùi",  range: "13:00 – 14:59", location: "Bụng",        detail: "Giờ Mùi Nhân thần tại bụng (Thần Khuyết, Khí Hải, Quan Nguyên, Thiên Khu).", zones: ["abdomen", "stomach"] },
+      { chi: "Thân", range: "15:00 – 16:59", location: "Tim",         detail: "Giờ Thân Nhân thần tại tim / vùng tâm (Cự Khuyết, Đản Trung, Tâm Du).", zones: ["heart", "chest"] },
+      { chi: "Dậu",  range: "17:00 – 18:59", location: "Lưng",        detail: "Giờ Dậu Nhân thần tại lưng (Phế Du, Tâm Du, Cách Du, Chí Dương...).", zones: ["upper_back"] },
+      { chi: "Tuất", range: "19:00 – 20:59", location: "Thắt lưng",   detail: "Giờ Tuất Nhân thần tại thắt lưng (Thận Du, Mệnh Môn, Đại Trường Du).", zones: ["lower_back"] },
+      { chi: "Hợi",  range: "21:00 – 22:59", location: "Đùi",         detail: "Giờ Hợi Nhân thần tại đùi (Phong Thị, Phục Thỏ, Huyết Hải, Hoàn Khiêu).", zones: ["thigh", "inner_thigh"] }
+    ];
+
+    // 10 Thiên Can Ngày (Châm Cứu Đại Thành)
+    const CAN_RULES = {
+      "Giáp": { location: "Đầu",       detail: "Ngày Giáp Nhân thần tại đầu.", zones: ["head"] },
+      "Ất":   { location: "Họng",      detail: "Ngày Ất Nhân thần tại cổ họng (Thiên Đột, Liêm Tuyền).", zones: ["throat"] },
+      "Bính": { location: "Vai",       detail: "Ngày Bính Nhân thần tại vai (Kiên Tỉnh, Kiên Ngung, Kiên Trinh).", zones: ["shoulder"] },
+      "Đinh": { location: "Tim",       detail: "Ngày Đinh Nhân thần tại tim / tâm vùng.", zones: ["heart"] },
+      "Mậu":  { location: "Bụng",      detail: "Ngày Mậu Nhân thần tại bụng.", zones: ["abdomen"] },
+      "Kỷ":   { location: "Tỳ",        detail: "Ngày Kỷ Nhân thần tại tạng Tỳ (Tỳ Du, Chương Môn, vùng thượng vị trái).", zones: ["stomach", "liver_flank"] },
+      "Canh": { location: "Thắt lưng", detail: "Ngày Canh Nhân thần tại thắt lưng.", zones: ["lower_back"] },
+      "Tân":  { location: "Đầu gối",   detail: "Ngày Tân Nhân thần tại đầu gối.", zones: ["knee"] },
+      "Nhâm": { location: "Thận",      detail: "Ngày Nhâm Nhân thần tại tạng Thận (Thận Du, Chí Thất, vùng thắt lưng).", zones: ["lower_back"] },
+      "Quý":  { location: "Bàn chân",  detail: "Ngày Quý Nhân thần tại bàn chân.", zones: ["foot", "foot_dorsum"] }
+    };
+
+    // 12 Địa Chi Ngày (Châm Cứu Đại Thành)
+    const CHI_RULES = {
+      "Tý":   { location: "Mắt",               detail: "Ngày Tý Nhân thần tại mắt.", zones: ["eyes"] },
+      "Sửu":  { location: "Tai",               detail: "Ngày Sửu Nhân thần tại tai (Nhĩ Môn, Thính Cung, Thính Hội, Ế Phong).", zones: ["ears"] },
+      "Dần":  { location: "Ngực",              detail: "Ngày Dần Nhân thần tại ngực.", zones: ["chest"] },
+      "Mão":  { location: "Răng",              detail: "Ngày Mão Nhân thần tại răng.", zones: ["mouth"] },
+      "Thìn": { location: "Thắt lưng",         detail: "Ngày Thìn Nhân thần tại thắt lưng.", zones: ["lower_back"] },
+      "Tỵ":   { location: "Bàn tay",           detail: "Ngày Tỵ Nhân thần tại bàn tay.", zones: ["hand"] },
+      "Ngọ":  { location: "Tim",               detail: "Ngày Ngọ Nhân thần tại tim.", zones: ["heart"] },
+      "Mùi":  { location: "Bàn chân",          detail: "Ngày Mùi Nhân thần tại bàn chân.", zones: ["foot"] },
+      "Thân": { location: "Đầu",               detail: "Ngày Thân Nhân thần tại đầu.", zones: ["head"] },
+      "Dậu":  { location: "Đầu gối",           detail: "Ngày Dậu Nhân thần tại đầu gối.", zones: ["knee"] },
+      "Tuất": { location: "Bộ phận sinh dục",  detail: "Ngày Tuất Nhân thần tại bộ phận sinh dục.", zones: ["genitals"] },
+      "Hợi":  { location: "Cổ gáy",            detail: "Ngày Hợi Nhân thần tại cổ gáy.", zones: ["nape", "throat"] }
+    };
+
+    // 4 Mùa (Châm Cứu Đại Thành)
+    function getSeasonRule(lunarMonth) {
+      if (lunarMonth >= 1 && lunarMonth <= 3) {
+        return {
+          season: "Mùa Xuân",
+          location: "Hai bên sườn trái phải",
+          detail: "Xuân Thu Nhân thần tại tả hữu hiếp (hai bên sườn trái phải: Kỳ Môn, Chương Môn, Đại Bao).",
+          zones: ["liver_flank"]
+        };
+      } else if (lunarMonth >= 4 && lunarMonth <= 6) {
+        return {
+          season: "Mùa Hạ",
+          location: "Thắt lưng và rốn",
+          detail: "Đông Hạ Nhân thần tại yêu tế (thắt lưng và vùng rốn: Thần Khuyết, Mệnh Môn, Thận Du).",
+          zones: ["lower_back", "abdomen"]
+        };
+      } else if (lunarMonth >= 7 && lunarMonth <= 9) {
+        return {
+          season: "Mùa Thu",
+          location: "Hai bên sườn trái phải",
+          detail: "Xuân Thu Nhân thần tại tả hữu hiếp (hai bên sườn trái phải).",
+          zones: ["liver_flank"]
+        };
+      } else {
+        return {
+          season: "Mùa Đông",
+          location: "Thắt lưng và rốn",
+          detail: "Đông Hạ Nhân thần tại yêu tế (thắt lưng và vùng rốn).",
+          zones: ["lower_back", "abdomen"]
+        };
+      }
+    }
+
+    // Cửu Bộ & Thập Nhị Bộ (Thái Ất Thần Châm)
+    const NINE_PARTS = [
+      { num: 1, part: "Rốn", note: "Thần Khuyết, vùng quanh rốn" },
+      { num: 2, part: "Tim", note: "Tâm vùng, Cự Khuyết, Đản Trung" },
+      { num: 3, part: "Khuỷu tay", note: "Khúc Trì, Xích Trạch, Thiếu Hải" },
+      { num: 4, part: "Họng", note: "Thiên Đột, Liêm Tuyền" },
+      { num: 5, part: "Miệng", note: "Địa Thương, Thừa Tương" },
+      { num: 6, part: "Đầu", note: "Bách Hội, Thượng Tinh, Đầu Duy" },
+      { num: 7, part: "Cột sống", note: "Mạch Đốc dọc sống lưng" },
+      { num: 8, part: "Đầu gối", note: "Độc Tỵ, Tất Nhãn, Dương Lăng Tuyền" },
+      { num: 9, part: "Bàn chân", note: "Dũng Tuyền, Thái Xung" }
+    ];
+
+    const TWELVE_PARTS = [
+      { num: 1, part: "Tim" }, { num: 2, part: "Họng" }, { num: 3, part: "Đầu" },
+      { num: 4, part: "Vai" }, { num: 5, part: "Lưng" }, { num: 6, part: "Thắt lưng" },
+      { num: 7, part: "Bụng" }, { num: 8, part: "Gáy" }, { num: 9, part: "Bàn chân" },
+      { num: 10, part: "Đầu gối" }, { num: 11, part: "Âm bộ (sinh dục)" }, { num: 12, part: "Đùi" }
+    ];
+
+    // Định nghĩa tọa độ các vùng cơ thể trên SVG (Mặt trước x~145, Mặt sau x~415)
+    const BODY_ZONES = [
+      { id: "head",         name: "Đầu (Đỉnh đầu)",        view: "front", x: 145, y: 44,  r: 10 },
+      { id: "hairline",     name: "Chân tóc",              view: "front", x: 145, y: 52,  r: 8  },
+      { id: "eyes",         name: "Mắt",                   view: "front", x: 136, y: 60,  r: 7  },
+      { id: "ears",         name: "Tai",                   view: "front", x: 169, y: 65,  r: 7  },
+      { id: "nose",         name: "Sống mũi",              view: "front", x: 145, y: 66,  r: 6  },
+      { id: "face",         name: "Mặt (Gò má)",           view: "front", x: 156, y: 69,  r: 8  },
+      { id: "mouth",        name: "Miệng & Răng",          view: "front", x: 145, y: 78,  r: 7  },
+      { id: "throat",       name: "Cổ họng",               view: "front", x: 145, y: 98,  r: 8  },
+      { id: "shoulder",     name: "Vai",                   view: "front", x: 182, y: 115, r: 9  },
+      { id: "chest",        name: "Ngực",                  view: "front", x: 145, y: 136, r: 12 },
+      { id: "heart",        name: "Tim (Tâm vùng)",        view: "front", x: 154, y: 145, r: 10 },
+      { id: "stomach",      name: "Vị quản (Dạ dày)",      view: "front", x: 145, y: 172, r: 11 },
+      { id: "liver_flank",  name: "Gan & Hai bên sườn",    view: "front", x: 124, y: 178, r: 10 },
+      { id: "abdomen",      name: "Bụng & Rốn",            view: "front", x: 145, y: 206, r: 13 },
+      { id: "groin_qichong",name: "Huyệt Khí Xung (Bẹn)",  view: "front", x: 130, y: 240, r: 8  },
+      { id: "genitals",     name: "Bộ phận sinh dục",      view: "front", x: 145, y: 250, r: 9  },
+      { id: "elbow",        name: "Khuỷu tay",             view: "front", x: 202, y: 172, r: 8  },
+      { id: "wrist",        name: "Cổ tay",                view: "front", x: 215, y: 222, r: 8  },
+      { id: "hand",         name: "Bàn tay",               view: "front", x: 221, y: 238, r: 9  },
+      { id: "little_finger",name: "Ngón tay út",           view: "front", x: 226, y: 247, r: 6  },
+      { id: "thigh",        name: "Đùi (Mặt trước/ngoài)", view: "front", x: 162, y: 290, r: 11 },
+      { id: "inner_thigh",  name: "Mặt trong đùi",         view: "front", x: 136, y: 292, r: 10 },
+      { id: "knee",         name: "Đầu gối",               view: "front", x: 160, y: 336, r: 10 },
+      { id: "shin",         name: "Cẳng chân",             view: "front", x: 158, y: 376, r: 10 },
+      { id: "ankle_inner",  name: "Mắt cá trong",          view: "front", x: 149, y: 413, r: 7  },
+      { id: "ankle_outer",  name: "Mắt cá ngoài",          view: "front", x: 167, y: 413, r: 7  },
+      { id: "foot_dorsum",  name: "Mu bàn chân",           view: "front", x: 158, y: 424, r: 8  },
+      { id: "foot",         name: "Bàn chân",              view: "front", x: 132, y: 426, r: 9  },
+      { id: "big_toe",      name: "Ngón chân cái",         view: "front", x: 144, y: 434, r: 6  },
+
+      // Mặt sau
+      { id: "nape",         name: "Cổ gáy",                view: "back",  x: 415, y: 98,  r: 9  },
+      { id: "upper_back",   name: "Lưng trên",             view: "back",  x: 415, y: 146, r: 14 },
+      { id: "lower_back",   name: "Thắt lưng",             view: "back",  x: 415, y: 198, r: 14 },
+      { id: "sacrum",       name: "Xương cùng (Khào)",     view: "back",  x: 415, y: 232, r: 10 }
+    ];
+
+    // Danh sách huyệt lâm sàng phổ biến để kiểm tra nhanh
+    const CLINICAL_ACUPOINTS = [
+      { name: "Túc Tam Lý (ST36)", region: "Cẳng chân / Kinh Túc Dương Minh", zones: ["shin", "knee"] },
+      { name: "Hợp Cốc (LI4)", region: "Bàn tay / Kinh Thủ Dương Minh", zones: ["hand"] },
+      { name: "Thái Xung (LR3)", region: "Mu bàn chân / Tạng Can", zones: ["foot", "foot_dorsum", "liver_flank"] },
+      { name: "Tam Âm Giao (SP6)", region: "Trên mắt cá trong / Cẳng chân", zones: ["ankle_inner", "shin"] },
+      { name: "Nội Quan (PC6)", region: "Cổ tay / Tâm vùng", zones: ["wrist", "heart"] },
+      { name: "Dũng Tuyền (KI1)", region: "Gan bàn chân", zones: ["foot"] },
+      { name: "Bách Hội (GV20)", region: "Đỉnh đầu", zones: ["head"] },
+      { name: "Phong Trì (GB20)", region: "Cổ gáy / Chân tóc", zones: ["nape", "hairline"] },
+      { name: "Đại Chùy (GV14)", region: "Cổ gáy / Lưng trên", zones: ["nape", "upper_back"] },
+      { name: "Kiên Tỉnh (GB21)", region: "Vai", zones: ["shoulder"] },
+      { name: "Khúc Trì (LI11)", region: "Khuỷu tay / Kinh Thủ Dương Minh", zones: ["elbow"] },
+      { name: "Thần Môn (HT7)", region: "Cổ tay / Tâm", zones: ["wrist", "heart"] },
+      { name: "Đản Trung (CV17)", region: "Ngực / Tim", zones: ["chest", "heart"] },
+      { name: "Trung Quản (CV12)", region: "Vị quản (Dạ dày)", zones: ["stomach", "abdomen"] },
+      { name: "Thần Khuyết (CV8)", region: "Rốn / Bụng", zones: ["abdomen"] },
+      { name: "Quan Nguyên (CV4)", region: "Bụng dưới", zones: ["abdomen"] },
+      { name: "Khí Xung (ST30)", region: "Bẹn trên xương mu", zones: ["groin_qichong"] },
+      { name: "Thận Du (BL23)", region: "Thắt lưng / Tạng Thận", zones: ["lower_back"] },
+      { name: "Mệnh Môn (GV4)", region: "Thắt lưng", zones: ["lower_back"] },
+      { name: "Trường Cường (GV1)", region: "Xương cùng cụt", zones: ["sacrum"] },
+      { name: "Huyết Hải (SP10)", region: "Mặt trong đùi", zones: ["inner_thigh", "thigh"] },
+      { name: "Độc Tỵ / Tất Nhãn", region: "Đầu gối", zones: ["knee"] },
+      { name: "Thái Khê (KI3)", region: "Mắt cá trong", zones: ["ankle_inner"] },
+      { name: "Côn Lôn (BL60)", region: "Mắt cá ngoài", zones: ["ankle_outer"] },
+      { name: "Ẩn Bạch (SP1) / Đại Đôn (LR1)", region: "Ngón chân cái", zones: ["big_toe"] },
+      { name: "Thiếu Trạch (SI1) / Thiếu Xung (HT9)", region: "Ngón tay út", zones: ["little_finger"] },
+      { name: "Nghinh Hương (LI20) / Ấn Đường", region: "Mũi / Mặt", zones: ["nose", "face"] },
+      { name: "Địa Thương (ST4) / Nhân Trung", region: "Miệng", zones: ["mouth"] },
+      { name: "Thiên Đột (CV22)", region: "Cổ họng", zones: ["throat"] },
+      { name: "Kỳ Môn (LR14) / Chương Môn (LR13)", region: "Hai bên sườn / Gan", zones: ["liver_flank"] }
+    ];
+
+    /**
+     * 3. TRẠNG THÁI ỨNG DỤNG (STATE)
+     */
+    let state = {
+      isLive: true,
+      autoRemind: true,
+      lastNotifiedHourChi: null,
+      solarDate: new Date(),
+      lunarDay: 1,
+      lunarMonth: 1,
+      lunarYear: 2026,
+      lunarLeap: 0,
+      dayCan: "Giáp",
+      dayChi: "Tý",
+      hourChi: "Tý",
+      selectedQuickAcupoint: ""
+    };
+
+    /**
+     * 4. ÂM THANH CHUÔNG ĐỒNG NHẸ NHÀNG BẰNG WEB AUDIO API (KHÔNG CẦN FILE NGOÀI)
+     */
+    function playTempleBell() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        // Tần số hòa âm chuông đồng trầm ấm
+        const freqs = [528, 1056, 1584];
+        freqs.forEach((f, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = idx === 0 ? "sine" : "triangle";
+          osc.frequency.setValueAtTime(f, now);
+
+          const peak = idx === 0 ? 0.18 : (0.06 / idx);
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.exponentialRampToValueAtTime(peak, now + 0.04);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 2.5);
+        });
+      } catch (e) {
+        console.warn("Audio context blocked until user interaction", e);
+      }
+    }
+
+    /**
+     * 5. HIỂN THỊ THÔNG BÁO BANNER & BROWSER NOTIFICATION
+     */
+    let bannerTimer = null;
+    function showReminderBanner(title, body, badge = "Nhắc Nhở Nhân Thần") {
+      const banner = document.getElementById("reminderBanner");
+      document.getElementById("bannerBadge").textContent = badge;
+      document.getElementById("bannerTitle").textContent = title;
+      document.getElementById("bannerBody").textContent = body;
+
+      banner.classList.remove("translate-y-[-140%]", "opacity-0");
+      banner.classList.add("translate-y-0", "opacity-100");
+
+      if (bannerTimer) clearTimeout(bannerTimer);
+      bannerTimer = setTimeout(hideBanner, 9000);
+
+      // Gửi thông báo hệ thống nếu được cấp quyền
+      if ("Notification" in window && Notification.permission === "granted") {
+        new Notification(title, { body });
+      }
+    }
+
+    function hideBanner() {
+      const banner = document.getElementById("reminderBanner");
+      banner.classList.remove("translate-y-0", "opacity-100");
+      banner.classList.add("translate-y-[-140%]", "opacity-0");
+    }
+
+    function toggleAutoReminder() {
+      state.autoRemind = !state.autoRemind;
+      const btn = document.getElementById("toggleAutoRemindBtn");
+      const dot = document.getElementById("autoRemindDot");
+      const label = document.getElementById("autoRemindLabel");
+
+      if (state.autoRemind) {
+        btn.className = "flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition shadow-sm bg-jade-700 text-white border-jade-800 hover:bg-jade-800";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-300 animate-ping";
+        label.textContent = "Tự động nhắc chuyển giờ: BẬT";
+        if ("Notification" in window && Notification.permission === "default") {
+          Notification.requestPermission();
+        }
+      } else {
+        btn.className = "flex items-center gap-2 px-3 py-2 rounded-lg text-xs font-semibold border transition shadow-sm bg-paper-200 text-paper-800 border-paper-300 hover:bg-paper-300";
+        dot.className = "w-2 h-2 rounded-full bg-paper-800/40";
+        label.textContent = "Tự động nhắc chuyển giờ: TẮT";
+      }
+    }
+
+    function testReminder() {
+      playTempleBell();
+      const active = computeActiveProhibitions();
+      showReminderBanner(
+        `Giờ ${state.hourChi} (${active.hourRule.range}) — Âm lịch ${formatLunarDay(state.lunarDay)}`,
+        `Nhân thần đang ngự tại: ${active.allLocationsText}.`,
+        "Kiểm Tra Chuông & Nhắc Nhở"
+      );
+    }
+
+    /**
+     * 6. TÍNH TOÁN CAN CHI & CANH GIỜ TỪ NGÀY DƯƠNG LỊCH
+     */
+    function getCanChiFromJD(jd) {
+      // Công thức chuẩn: JD 2451545 (01/01/2000) là ngày Mậu Ngọ (Can index 4, Chi index 6)
+      // Kiểm chứng: (jd + 9) % 10 -> Can; (jd + 1) % 12 -> Chi
+      const canIdx = (jd + 9) % 10;
+      const chiIdx = (jd + 1) % 12;
+      return {
+        can: THIEN_CAN[canIdx],
+        chi: DIA_CHI[chiIdx]
+      };
+    }
+
+    function getHourChiFromHour(hour24) {
+      // 23h-1h: Tý (0), 1h-3h: Sửu (1), ..., 21h-23h: Hợi (11)
+      const idx = Math.floor(((hour24 + 1) % 24) / 2);
+      return DIA_CHI[idx];
+    }
+
+    function formatLunarDay(d) {
+      return d <= 10 ? `Mùng ${d}` : `Ngày ${d}`;
+    }
+
+    function syncFromDateObject(dateObj, checkHourTransition = false) {
+      const dd = dateObj.getDate();
+      const mm = dateObj.getMonth() + 1;
+      const yy = dateObj.getFullYear();
+      const hh = dateObj.getHours();
+
+      const lunar = convertSolar2Lunar(dd, mm, yy, 7);
+      const canChi = getCanChiFromJD(lunar.jd);
+      const hChi = getHourChiFromHour(hh);
+
+      const prevHourChi = state.hourChi;
+      state.solarDate = dateObj;
+      state.lunarDay = lunar.day;
+      state.lunarMonth = lunar.month;
+      state.lunarYear = lunar.year;
+      state.lunarLeap = lunar.leap;
+      state.dayCan = canChi.can;
+      state.dayChi = canChi.chi;
+      state.hourChi = hChi;
+
+      // Đồng bộ các ô chọn
+      const isoDate = `${yy}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      document.getElementById("solarDateInput").value = isoDate;
+      document.getElementById("hourChiSelect").value = hChi;
+      document.getElementById("lunarDaySelect").value = lunar.day;
+      document.getElementById("dayCanSelect").value = canChi.can;
+      document.getElementById("dayChiSelect").value = canChi.chi;
+
+      renderAll();
+
+      // Kiểm tra nếu vừa bước sang canh giờ mới ở chế độ Live
+      if (checkHourTransition && state.isLive && state.autoRemind) {
+        if (state.lastNotifiedHourChi !== null && state.lastNotifiedHourChi !== hChi) {
+          playTempleBell();
+          const active = computeActiveProhibitions();
+          showReminderBanner(
+            `Đã chuyển sang Giờ ${hChi} (${active.hourRule.range})`,
+            `Nhân thần hiện tại ngự ở: ${active.allLocationsText}.`,
+            "Tự Động Nhắc Chuyển Canh Giờ"
+          );
+        }
+        state.lastNotifiedHourChi = hChi;
+      } else if (state.lastNotifiedHourChi === null) {
+        state.lastNotifiedHourChi = hChi;
+      }
+    }
+
+    function onSolarInputChange() {
+      const val = document.getElementById("solarDateInput").value;
+      if (!val) return;
+      state.isLive = false;
+      const [y, m, d] = val.split("-").map(Number);
+      const customDate = new Date(y, m - 1, d, state.solarDate.getHours(), state.solarDate.getMinutes(), 0);
+      syncFromDateObject(customDate, false);
+    }
+
+    function onManualOverride() {
+      state.isLive = false;
+      state.hourChi = document.getElementById("hourChiSelect").value;
+      state.lunarDay = Number(document.getElementById("lunarDaySelect").value);
+      state.dayCan = document.getElementById("dayCanSelect").value;
+      state.dayChi = document.getElementById("dayChiSelect").value;
+      renderAll();
+    }
+
+    function resetToNow() {
+      state.isLive = true;
+      state.lastNotifiedHourChi = null;
+      syncFromDateObject(new Date(), false);
+    }
+
+    /**
+     * 7. TỔNG HỢP 5 TẦNG QUY LUẬT NHÂN THẦN HIỆN TẠI
+     */
+    function computeActiveProhibitions() {
+      const dayRule = LUNAR_DAY_RULES[state.lunarDay] || LUNAR_DAY_RULES[1];
+      const hourRule = HOUR_CHI_RULES.find(h => h.chi === state.hourChi) || HOUR_CHI_RULES[0];
+      const canRule = CAN_RULES[state.dayCan];
+      const chiRule = CHI_RULES[state.dayChi];
+      const seasonRule = getSeasonRule(state.lunarMonth);
+
+      const layers = [
+        {
+          id: "day",
+          title: `1. Ngày Âm (${formatLunarDay(state.lunarDay)})`,
+          subtitle: "Thái Ất Thần Châm",
+          location: dayRule.location,
+          detail: dayRule.detail,
+          zones: dayRule.zones,
+          priority: "high"
+        },
+        {
+          id: "hour",
+          title: `2. Giờ ${hourRule.chi} (${hourRule.range.split(" ")[0]})`,
+          subtitle: "Châm Cứu Đại Thành",
+          location: hourRule.location,
+          detail: hourRule.detail,
+          zones: hourRule.zones,
+          priority: "high"
+        },
+        {
+          id: "can",
+          title: `3. Thiên Can (${state.dayCan})`,
+          subtitle: "10 Thiên Can Ngày",
+          location: canRule.location,
+          detail: canRule.detail,
+          zones: canRule.zones,
+          priority: "medium"
+        },
+        {
+          id: "chi",
+          title: `4. Địa Chi (${state.dayChi})`,
+          subtitle: "12 Địa Chi Ngày",
+          location: chiRule.location,
+          detail: chiRule.detail,
+          zones: chiRule.zones,
+          priority: "medium"
+        },
+        {
+          id: "season",
+          title: `5. ${seasonRule.season}`,
+          subtitle: "Tứ Quý Cấm Kỵ",
+          location: seasonRule.location,
+          detail: seasonRule.detail,
+          zones: seasonRule.zones,
+          priority: "normal"
+        }
+      ];
+
+      // Tập hợp tất cả zone IDs đang cấm
+      const zoneReasonsMap = {};
+      const isWholeBody = dayRule.zones.includes("whole_body");
+
+      if (isWholeBody) {
+        BODY_ZONES.forEach(z => {
+          zoneReasonsMap[z.id] = [`Ngày Rằm (15 Âm lịch): Nhân thần biến khắp toàn thân`];
+        });
+      }
+
+      layers.forEach(layer => {
+        layer.zones.forEach(zId => {
+          if (zId === "whole_body") return;
+          if (!zoneReasonsMap[zId]) zoneReasonsMap[zId] = [];
+          zoneReasonsMap[zId].push(`${layer.title}: ${layer.location}`);
+        });
+      });
+
+      const uniqueLocations = [...new Set(layers.map(l => l.location))];
+      return {
+        layers,
+        dayRule,
+        hourRule,
+        canRule,
+        chiRule,
+        seasonRule,
+        zoneReasonsMap,
+        isWholeBody,
+        allLocationsText: uniqueLocations.join(" • ")
+      };
+    }
+
+    /**
+     * 8. RENDER GIAO DIỆN
+     */
+    function renderAll() {
+      const active = computeActiveProhibitions();
+
+      // Header thời gian
+      const modeBadge = document.getElementById("modeBadge");
+      if (state.isLive) {
+        modeBadge.textContent = "● THỜI GIAN THỰC";
+        modeBadge.className = "text-[11px] uppercase tracking-widest text-emerald-400 font-semibold";
+      } else {
+        modeBadge.textContent = "CHẾ ĐỘ TRA CỨU / ĐỐI CHIẾU";
+        modeBadge.className = "text-[11px] uppercase tracking-widest text-gold-400 font-semibold";
+      }
+
+      const d = state.solarDate;
+      const daysOfWeek = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"];
+      document.getElementById("solarDateDisplay").textContent =
+        `${daysOfWeek[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`;
+
+      document.getElementById("lunarDayText").textContent = formatLunarDay(state.lunarDay);
+      document.getElementById("lunarMonthYearText").textContent =
+        `Tháng ${state.lunarMonth}${state.lunarLeap ? " (Nhuận)" : ""} Âm lịch`;
+
+      document.getElementById("dayCanChiText").textContent = `Ngày ${state.dayCan} ${state.dayChi}`;
+      document.getElementById("canChiSplitText").textContent = `Can: ${state.dayCan} | Chi: ${state.dayChi}`;
+
+      document.getElementById("currentHourChiText").textContent = `Giờ ${state.hourChi}`;
+      document.getElementById("hourRangeText").textContent = `(${active.hourRule.range})`;
+
+      document.getElementById("seasonText").textContent = active.seasonRule.season;
+      document.getElementById("seasonRuleShort").textContent = active.seasonRule.location;
+
+      // Ngày Rằm Alert
+      const day15Pill = document.getElementById("day15AlertPill");
+      if (active.isWholeBody) {
+        day15Pill.classList.remove("hidden");
+      } else {
+        day15Pill.classList.add("hidden");
+      }
+
+      // Render 5 Cards Dashboard
+      const cardsHtml = active.layers.map(layer => {
+        const isHigh = layer.priority === "high";
+        return `
+          <div class="rounded-xl p-3.5 border ${isHigh ? 'bg-cinnabar-50/90 border-cinnabar-500/45 shadow-sm' : 'bg-paper-100/70 border-paper-300'} flex flex-col justify-between">
+            <div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-semibold ${isHigh ? 'text-cinnabar-700' : 'text-paper-800/80'}">${layer.title}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-white/80 border border-paper-300 text-paper-800/70">${layer.subtitle}</span>
+              </div>
+              <div class="font-serif font-bold text-base text-cinnabar-700 mt-1.5 leading-snug">
+                ${layer.location}
+              </div>
+              <p class="text-[11px] text-paper-800/85 mt-1.5 leading-relaxed">
+                ${layer.detail}
+              </p>
+            </div>
+          </div>
+        `;
+      }).join("");
+      document.getElementById("fiveLayersContainer").innerHTML = cardsHtml;
+
+      // Render Badges tổng hợp vùng cấm
+      const activeZoneIds = Object.keys(active.zoneReasonsMap);
+      const activeZoneNames = BODY_ZONES
+        .filter(z => activeZoneIds.includes(z.id))
+        .map(z => z.name);
+
+      const badgesHtml = `<span class="text-xs font-semibold text-paper-900 mr-1">Vùng đang cấm kỵ:</span>` +
+        activeZoneNames.map(name => `
+          <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-medium bg-cinnabar-100 text-cinnabar-800 border border-cinnabar-500/30">
+            <span class="w-1.5 h-1.5 rounded-full bg-cinnabar-600"></span>${name}
+          </span>
+        `).join("");
+      document.getElementById("activeZonesBadges").innerHTML = badgesHtml;
+
+      // Render SVG Body Map
+      renderBodyMap(active.zoneReasonsMap);
+
+      // Render Acupoint Checker
+      filterAcupoints();
+    }
+
+    function renderBodyMap(zoneReasonsMap) {
+      const layer = document.getElementById("bodyHotspotsLayer");
+      layer.innerHTML = BODY_ZONES.map(zone => {
+        const reasons = zoneReasonsMap[zone.id];
+        const isProhibited = Boolean(reasons && reasons.length > 0);
+        if (isProhibited) {
+          return `
+            <g class="hotspot-active" onclick="selectBodyZone('${zone.id}')">
+              <circle cx="${zone.x}" cy="${zone.y}" r="${zone.r + 7}" fill="url(#cinnabarGlow)" />
+              <circle cx="${zone.x}" cy="${zone.y}" r="${zone.r}" fill="#C83E31" fill-opacity="0.88" stroke="#FFFFFF" stroke-width="1.5" />
+            </g>
+          `;
+        } else {
+          return `
+            <g class="hotspot-normal" onclick="selectBodyZone('${zone.id}')">
+              <circle cx="${zone.x}" cy="${zone.y}" r="${Math.max(5, zone.r - 2)}" fill="#D4A84F" fill-opacity="0.32" stroke="#946B1E" stroke-width="1" />
+            </g>
+          `;
+        }
+      }).join("");
+    }
+
+    function selectBodyZone(zoneId) {
+      const zone = BODY_ZONES.find(z => z.id === zoneId);
+      if (!zone) return;
+      const active = computeActiveProhibitions();
+      const reasons = active.zoneReasonsMap[zoneId];
+
+      document.getElementById("selectedZoneTitle").textContent = `Vùng: ${zone.name}`;
+      const statusBadge = document.getElementById("selectedZoneStatus");
+
+      if (reasons && reasons.length > 0) {
+        document.getElementById("selectedZoneDesc").textContent = `Nhân Thần đang ngự theo: ${reasons.join(" | ")}.`;
+        statusBadge.textContent = "⛔ Cấm kỵ châm cứu";
+        statusBadge.className = "shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-cinnabar-600 text-white";
+      } else {
+        document.getElementById("selectedZoneDesc").textContent = "Hiện không trùng vị trí Nhân Thần theo Ngày, Giờ, Can Chi hay Bốn Mùa.";
+        statusBadge.textContent = "✓ Vùng bình thường";
+        statusBadge.className = "shrink-0 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-jade-100 text-jade-800 border border-jade-600/30";
+      }
+    }
+
+    /**
+     * 9. KIỂM TRA HUYỆT LÂM SÀNG
+     */
+    function initQuickAcupointChips() {
+      const samples = ["Túc Tam Lý", "Hợp Cốc", "Thái Xung", "Tam Âm Giao", "Nội Quan", "Thận Du", "Trung Quản", "Bách Hội"];
+      document.getElementById("quickAcupointChips").innerHTML = samples.map(s => `
+        <button onclick="setAcupointSearch('${s}')" class="text-[11px] px-2.5 py-1 rounded-full bg-paper-100 hover:bg-paper-200 text-paper-900 border border-paper-300 transition">
+          ${s}
+        </button>
+      `).join("");
+    }
+
+    function setAcupointSearch(text) {
+      document.getElementById("acupointSearchInput").value = text;
+      filterAcupoints();
+    }
+
+    function clearAcupointSearch() {
+      document.getElementById("acupointSearchInput").value = "";
+      filterAcupoints();
+    }
+
+    function filterAcupoints() {
+      const query = document.getElementById("acupointSearchInput").value.trim().toLowerCase();
+      const active = computeActiveProhibitions();
+
+      const filtered = CLINICAL_ACUPOINTS.filter(pt =>
+        !query ||
+        pt.name.toLowerCase().includes(query) ||
+        pt.region.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        document.getElementById("acupointResultsList").innerHTML = `
+          <div class="text-center py-6 text-xs text-paper-800/70 bg-paper-50 rounded-xl border border-paper-300">
+            Không tìm thấy huyệt "${query}" trong danh mục nhanh.<br/>
+            Bạn có thể bấm trực tiếp vào vùng giải phẫu trên Sơ Đồ Cơ Thể bên cạnh để kiểm tra.
+          </div>
+        `;
+        return;
+      }
+
+      document.getElementById("acupointResultsList").innerHTML = filtered.map(pt => {
+        let matchedReasons = [];
+        pt.zones.forEach(zId => {
+          if (active.zoneReasonsMap[zId]) {
+            matchedReasons.push(...active.zoneReasonsMap[zId]);
+          }
+        });
+        matchedReasons = [...new Set(matchedReasons)];
+        const isDanger = matchedReasons.length > 0;
+
+        return `
+          <div class="p-3 rounded-xl border ${isDanger ? 'bg-cinnabar-50 border-cinnabar-500/40' : 'bg-jade-50/70 border-jade-600/25'} flex items-start justify-between gap-2.5">
+            <div>
+              <div class="font-serif font-bold text-sm text-paper-900">${pt.name}</div>
+              <div class="text-[11px] text-paper-800/75">${pt.region}</div>
+              ${isDanger
+                ? `<div class="text-[11px] text-cinnabar-700 font-medium mt-1">⚠ Trùng Nhân Thần: ${matchedReasons.join("; ")}</div>`
+                : `<div class="text-[11px] text-jade-700 mt-1">✓ Không trùng Nhân Thần tại thời điểm này</div>`
+              }
+            </div>
+            <span class="shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-md ${isDanger ? 'bg-cinnabar-600 text-white' : 'bg-jade-700 text-white'}">
+              ${isDanger ? 'Cấm kỵ' : 'An toàn'}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * 10. BẢNG TRA TOÀN TẬP (TABS)
+     */
+    function switchReferenceTab(tabId) {
+      document.querySelectorAll(".ref-tab").forEach(btn => {
+        btn.className = "ref-tab px-3 py-1.5 rounded-lg text-xs font-semibold text-paper-800 hover:bg-paper-300/60 transition";
+      });
+      const activeBtn = document.getElementById(`tab-${tabId}`);
+      if (activeBtn) {
+        activeBtn.className = "ref-tab px-3 py-1.5 rounded-lg text-xs font-semibold bg-paper-900 text-paper-50 transition";
+      }
+
+      const container = document.getElementById("referenceTabContent");
+
+      if (tabId === "days30") {
+        const cols = [
+          { title: "Tuần Đầu (Mùng 1 – Mùng 10)", start: 1, end: 10 },
+          { title: "Tuần Giữa (Ngày 11 – Ngày 20)", start: 11, end: 20 },
+          { title: "Tuần Cuối (Ngày 21 – Ngày 30)", start: 21, end: 30 }
+        ];
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            ${cols.map(col => `
+              <div class="border border-paper-300 rounded-xl overflow-hidden bg-paper-50">
+                <div class="bg-paper-200 px-3.5 py-2 font-serif font-bold text-xs text-paper-900">${col.title}</div>
+                <div class="divide-y divide-paper-200">
+                  ${Array.from({ length: col.end - col.start + 1 }, (_, i) => {
+                    const d = col.start + i;
+                    const rule = LUNAR_DAY_RULES[d];
+                    const isToday = d === state.lunarDay;
+                    return `
+                      <div class="px-3.5 py-2 flex items-center justify-between text-xs ${isToday ? 'bg-cinnabar-100/80 font-bold text-cinnabar-800' : ''}">
+                        <span>${formatLunarDay(d)}</span>
+                        <span class="${isToday ? 'text-cinnabar-700' : 'text-paper-900 font-medium'}">${rule.location}</span>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+      } else if (tabId === "hours12") {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- 12 Canh giờ -->
+            <div class="border border-paper-300 rounded-xl overflow-hidden bg-paper-50">
+              <div class="bg-paper-200 px-3.5 py-2 font-serif font-bold text-xs text-paper-900">Theo 12 Canh Giờ</div>
+              <div class="divide-y divide-paper-200">
+                ${HOUR_CHI_RULES.map(h => {
+                  const isCurrent = h.chi === state.hourChi;
+                  return `
+                    <div class="px-3.5 py-2 flex items-center justify-between text-xs ${isCurrent ? 'bg-cinnabar-100/80 font-bold text-cinnabar-800' : ''}">
+                      <span>Giờ ${h.chi} <span class="text-[10px] opacity-75">(${h.range})</span></span>
+                      <span>${h.location}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- 10 Thiên Can -->
+            <div class="border border-paper-300 rounded-xl overflow-hidden bg-paper-50">
+              <div class="bg-paper-200 px-3.5 py-2 font-serif font-bold text-xs text-paper-900">Theo 10 Thiên Can Ngày</div>
+              <div class="divide-y divide-paper-200">
+                ${THIEN_CAN.map(can => {
+                  const isCurrent = can === state.dayCan;
+                  return `
+                    <div class="px-3.5 py-2 flex items-center justify-between text-xs ${isCurrent ? 'bg-cinnabar-100/80 font-bold text-cinnabar-800' : ''}">
+                      <span>Ngày Can ${can}</span>
+                      <span>${CAN_RULES[can].location}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+
+            <!-- 12 Địa Chi -->
+            <div class="border border-paper-300 rounded-xl overflow-hidden bg-paper-50">
+              <div class="bg-paper-200 px-3.5 py-2 font-serif font-bold text-xs text-paper-900">Theo 12 Địa Chi Ngày</div>
+              <div class="divide-y divide-paper-200">
+                ${DIA_CHI.map(chi => {
+                  const isCurrent = chi === state.dayChi;
+                  return `
+                    <div class="px-3.5 py-2 flex items-center justify-between text-xs ${isCurrent ? 'bg-cinnabar-100/80 font-bold text-cinnabar-800' : ''}">
+                      <span>Ngày Chi ${chi}</span>
+                      <span>${CHI_RULES[chi].location}</span>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tabId === "nineParts") {
+        container.innerHTML = `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div class="border border-paper-300 rounded-xl overflow-hidden bg-paper-50">
+              <div class="bg-paper-200 px-3.5 py-2 font-serif font-bold text-xs text-paper-900">Cửu Bộ Nhân Thần (9 Bộ Vị)</div>
+              <div class="divide-y divide-paper-200">
+                ${NINE_PARTS.map(item => `
+                  <div class="px-3.5 py-2 flex items-center justify-between text-xs">
+                    <span class="font-semibold">Bộ ${item.num}: ${item.part}</span>
+                    <span class="text-paper-800/75">${item.note}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="border border-paper-300 rounded-xl overflow-hidden bg-paper-50">
+              <div class="bg-paper-200 px-3.5 py-2 font-serif font-bold text-xs text-paper-900">Thập Nhị Bộ Nhân Thần (12 Bộ Vị)</div>
+              <div class="grid grid-cols-2 divide-y divide-paper-200">
+                ${TWELVE_PARTS.map(item => `
+                  <div class="px-3.5 py-2 text-xs border-r border-paper-200">
+                    <span class="font-semibold text-cinnabar-700">${item.num}.</span> ${item.part}
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        `;
+      } else if (tabId === "principles") {
+        container.innerHTML = `
+          <div class="bg-paper-50 border border-paper-300 rounded-xl p-4 sm:p-5 space-y-3 text-xs sm:text-sm leading-relaxed">
+            <div class="p-3.5 rounded-lg bg-cinnabar-50 border-l-4 border-cinnabar-600">
+              <div class="font-serif font-bold text-cinnabar-800">1. Nguyên tắc Tòng Quyền Khi Cấp Cứu</div>
+              <p class="mt-1 text-paper-900">
+                Sách <strong>Thái Ất Thần Châm</strong> ghi rõ: <em>“Duy cấp chứng bất đắc bất tòng quyền nhĩ”</em> — Nghĩa là các phép kiêng kỵ Nhân thần chỉ áp dụng cho bệnh mạn tính, điều trị thông thường hoặc châm cứu dưỡng sinh. Khi gặp bệnh nhân cấp cứu nguy kịch (trúng phong, quyết nghịch, đau cấp dữ dội...), thầy thuốc phải tùy quyền ứng biến cứu người ngay, không được câu nệ kiêng kỵ.
+              </p>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="p-3.5 rounded-lg bg-paper-100 border border-paper-300">
+                <div class="font-serif font-bold text-paper-900">2. Cơ chế khí huyết &amp; Thần</div>
+                <p class="mt-1 text-paper-800/90">
+                  Nhân Thần là nơi hội tụ của vệ khí và thần khí vận hành theo chu kỳ nhật nguyệt, bốn mùa. Nếu châm sâu hoặc cứu lửa mạnh đúng nơi Nhân thần đang tụ hội dễ làm nhiễu loạn thần khí, gây vựng châm hoặc hao tổn chính khí.
+                </p>
+              </div>
+              <div class="p-3.5 rounded-lg bg-paper-100 border border-paper-300">
+                <div class="font-serif font-bold text-paper-900">3. Cách hóa giải trên lâm sàng</div>
+                <p class="mt-1 text-paper-800/90">
+                  Nếu huyệt chủ trị trùng vị trí Nhân thần trong ngày/giờ đó mà bệnh chưa gấp, thầy thuốc có thể chọn huyệt tương đương trên kinh biểu lý, châm đối bên (Mậu thích / Cự thích) hoặc hẹn sang canh giờ kế tiếp.
+                </p>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    /**
+     * 11. KHỞI TẠO & VÒNG LẶP ĐỒNG HỒ THỜI GIAN THỰC
+     */
+    function initSelectOptions() {
+      const hourSelect = document.getElementById("hourChiSelect");
+      hourSelect.innerHTML = HOUR_CHI_RULES.map(h =>
+        `<option value="${h.chi}">Giờ ${h.chi} (${h.range.split(" ")[0]})</option>`
+      ).join("");
+
+      const lunarDaySelect = document.getElementById("lunarDaySelect");
+      lunarDaySelect.innerHTML = Array.from({ length: 30 }, (_, i) => {
+        const d = i + 1;
+        return `<option value="${d}">${formatLunarDay(d)} (${LUNAR_DAY_RULES[d].location})</option>`;
+      }).join("");
+
+      const dayCanSelect = document.getElementById("dayCanSelect");
+      dayCanSelect.innerHTML = THIEN_CAN.map(c =>
+        `<option value="${c}">${c} (${CAN_RULES[c].location})</option>`
+      ).join("");
+
+      const dayChiSelect = document.getElementById("dayChiSelect");
+      dayChiSelect.innerHTML = DIA_CHI.map(c =>
+        `<option value="${c}">${c} (${CHI_RULES[c].location})</option>`
+      ).join("");
+    }
+
+    function startClockLoop() {
+      function tick() {
+        const now = new Date();
+        const hh = String(now.getHours()).padStart(2, '0');
+        const mm = String(now.getMinutes()).padStart(2, '0');
+        const ss = String(now.getSeconds()).padStart(2, '0');
+
+        if (state.isLive) {
+          document.getElementById("liveClock").textContent = `${hh}:${mm}:${ss}`;
+          // Kiểm tra đổi giờ hoặc đổi ngày tự động
+          const currentHChi = getHourChiFromHour(now.getHours());
+          if (currentHChi !== state.hourChi || now.getDate() !== state.solarDate.getDate()) {
+            syncFromDateObject(now, true);
+          }
+        } else {
+          document.getElementById("liveClock").textContent = `Giờ ${state.hourChi}`;
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      initSelectOptions();
+      initQuickAcupointChips();
+      syncFromDateObject(new Date(), false);
+      switchReferenceTab("days30");
+      startClockLoop();
+    });
+  </script>
+</body>
+</html>
